@@ -14,6 +14,7 @@ Code, converted graph inputs and saved predictions supporting the paper
 | `results/`                      | 23 selected original run bundles, with predictions, metrics, splits, configurations and manifests.                          |
 | `analysis/`                     | New publication utilities to verify files and recompute the reported metrics without training.                              |
 | `provenance/`                   | Input and source hashes, selected runs, artifact inventory and checksums.                                                   |
+| `Supplementary Material/`       | three case studies from the internal test partition.                                                                        |
 
 The paper uses `text_tfidf` (TF-IDF), `graph_pair_transformer` (Serialized BERT),
 `kgat_style`, `gmn_style` and `relational_gnn` (GRACE). Other systems remain in
