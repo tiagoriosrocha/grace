@@ -1,27 +1,34 @@
 # GRACE: Supplementary Material
 
-This repository contains the supplementary material for **“GRACE: Graph-based Relational Alignment of Claims and Evidence for Fact Verification.”** It complements the main paper with case studies illustrating how claims and evidence can be represented as graphs for fact verification.
+This directory contains the supplementary material for **“GRACE: Graph-based Relational Alignment of Claims and Evidence for Fact Verification”** by Tiago Rios da Rocha, João Cesar Netto, and Karin Becker.
 
-**Authors:** Tiago Rios da Rocha, João Cesar Netto, and Karin Becker.
+[Read the supplementary material (PDF)](GRACE%20-%20Supplementary%20Material.pdf)
 
-## Read the supplementary material
+## Appendix A — Case studies of claim–evidence alignment
 
-Open [GRACE - Supplementar Material.pdf](GRACE%20-%20Supplementar%20Material.pdf) to read the complete document.
+Three examples from the internal test partitions illustrate how relations in the evidence can jointly support a claim, leave a condition unresolved, or conflict with it.
 
-The PDF examines three records from internal test partitions. For each case, it presents the claim and evidence graphs, discusses the relevant relations, and reports GRACE's predicted label and saved support scores for seeds 7, 21, and 42. The prediction threshold is 0.5.
+| Case | Dataset | Evidence situation | GRACE prediction |
+| --- | --- | --- | --- |
+| (a) Joint support across two passages | HoVer | A shared entity connects the two relations needed to support the claim. | Supported |
+| (b) Unresolved place of death | HoVer | The evidence contains related geographic information but leaves the claimed place of death unresolved. | Not supported |
+| (c) Conflicting evidence about a founder | FactKG | The evidence conflicts with the claimed founder. A plausible match elsewhere in the graph concerns a different entity. | Not supported |
 
-| Case | Dataset | Evidence situation |
+**Table 1** reports the reference label, GRACE prediction, and saved support scores for seeds 7, 21, and 42. All three runs produce the prediction shown for each case at a threshold of 0.5. The diagram annotations reflect the authors’ interpretation of the graphs. Attributing a prediction to a particular alignment or to the learned null alternative would require inspecting the corresponding intermediate model outputs.
+
+## Appendix B — KGAT-style and GMN-style baselines
+
+This appendix documents the two graph-based baselines evaluated on the same claim and evidence graph exports as GRACE. It describes their inputs, attention mechanisms, and classification layers, and explains how each implementation differs from its source architecture.
+
+| Baseline | Mechanism evaluated | Main differences from the original |
 | --- | --- | --- |
-| (a) Joint support across two passages | HoVer | Two relations in separate passages connect through a shared entity. |
-| (b) Related evidence leaves a condition unresolved | HoVer | Related geographic evidence does not establish the claimed place of death. |
-| (c) Contradictory evidence and a plausible match for another entity | FactKG | Evidence conflicts with the claimed founder, while a plausible local match appears in a different component. |
+| **KGAT-style** | Evidence triples exchange information through attention. The claim then weights the updated triple representations for classification. | The implementation uses scaled dot-product attention over triple vectors in place of KGAT’s Gaussian kernels over tokens. It makes one prediction after pooling the vectors. Original KGAT combines label probabilities predicted at individual nodes. |
+| **GMN-style** | Claim and evidence nodes attend to one another in both directions. The model pools the updated node representations to predict factual support. | Incident predicates contribute to the initial node representations. Subsequent layers exchange messages across the two graphs. The original GMN also propagates messages along edges within each graph at every update and uses the resulting graph representations to estimate similarity. |
 
-The document also discusses what these examples can and cannot establish about the model's behavior. The saved claim-level scores establish the reported predictions; attributing a prediction to particular alignments or to the null alternative would require inspecting the relevant intermediate computations.
+The comparison examines three ways to use the graph pair for verification: aggregating evidence for the claim as a whole (KGAT-style), matching nodes across graphs (GMN-style), and aligning individual claim relations with candidate evidence relations (GRACE). The reported scores apply to the implementations evaluated under the GRACE protocol.
 
-## Relationship to the main paper
-
-The case studies complement the main paper's description and evaluation of GRACE. The diagrams depict the authors' interpretation of the claim and evidence graphs; their markings should not be interpreted as causal explanations of the model's predictions.
+[View the baseline implementations](../experiments/comparison/literature_baselines.py)
 
 ## Citation
 
-The supplementary material accompanies the main GRACE paper. Please cite the main paper when referring to this work.
+Please cite the main GRACE paper when referring to this supplementary material.
